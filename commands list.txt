@@ -1,0 +1,50 @@
+Complete Terminal Commands (Step-by-Step)
+🔹 1. Create Project
+mkdir gps-service
+cd gps-service
+npm init -y
+npm install express prom-client
+🔹 2. Start Minikube
+minikube start
+🔹 3. Use Minikube Docker
+eval $(minikube docker-env)
+🔹 4. Build Docker Image
+docker build -t gps-service .
+🔹 5. Deploy using YAML
+kubectl apply -f deployment.yaml
+kubectl apply -f service.yaml
+🔹 6. Restart Deployment (after changes)
+kubectl rollout restart deployment gps-deployment
+🔹 7. Check Resources
+kubectl get deployments
+kubectl get pods
+kubectl get services
+🔹 8. Get Service URL
+minikube service gps-service --url
+🔹 9. Test API
+curl http://<url>/location
+📊 Prometheus Setup (Task 2)
+🔹 10. Install Helm (one time)
+choco install kubernetes-helm
+# OR
+brew install helm
+🔹 11. Add Repo
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo update
+🔹 12. Install Prometheus
+helm install prometheus prometheus-community/prometheus
+🔹 13. Open Prometheus UI
+kubectl port-forward deployment/prometheus-server 9090
+🔄 CI/CD Setup (Task 3)
+🔹 14. Initialize Git
+git init
+git add .
+git commit -m "initial commit"
+🔹 15. Connect to GitHub
+git branch -M main
+git remote add origin <your-repo-url>
+git push -u origin main
+🔹 16. Push CI/CD Workflow
+git add .
+git commit -m "added CI/CD pipeline"
+git push
